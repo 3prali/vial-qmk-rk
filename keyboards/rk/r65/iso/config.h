@@ -66,8 +66,9 @@
 #define UART_RX_PAL_MODE                    7
 
 /* Encoder */
-#define ENCODER_MAP_KEY_DELAY               1
+#define ENCODER_MAP_KEY_DELAY               10
 #define ENCODER_RESOLUTION                  4
+#define ENCODER_COMMON_PIN                  B8
 
 /* SPI */
 #define SPI_DRIVER                          SPIDQ

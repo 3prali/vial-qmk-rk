@@ -69,6 +69,10 @@ void keyboard_pre_init_kb(void) {
     gpio_set_pin_output(LED_POWER_EN_PIN);
     gpio_write_pin_high(LED_POWER_EN_PIN);
 #endif
+#ifdef ENCODER_COMMON_PIN
+    gpio_set_pin_output(ENCODER_COMMON_PIN);
+    gpio_write_pin_low(ENCODER_COMMON_PIN);
+#endif
     keyboard_pre_init_user();
 }
 
@@ -225,6 +229,10 @@ void suspend_power_down_kb(void) {
 void suspend_wakeup_init_kb(void) {
 #    ifdef LED_POWER_EN_PIN
     gpio_write_pin_high(LED_POWER_EN_PIN);
+#    endif
+#    ifdef ENCODER_COMMON_PIN
+    gpio_set_pin_output(ENCODER_COMMON_PIN);
+    gpio_write_pin_low(ENCODER_COMMON_PIN);
 #    endif
     wireless_devs_change(wireless_get_current_devs(), wireless_get_current_devs(), false);
     suspend_wakeup_init_user();
